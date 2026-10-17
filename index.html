@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Electronia Cookmaster</title>
+<meta name="description" content="Programas, temperaturas e tempos da airfryer Electronia 12,6 L, com receitas extra para espeto e cesto giratório.">
+<meta name="theme-color" content="#10b981">
+<!--PWA-START-->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<!--PWA-END-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#10b981; --p-hover:#059669; --p-text:#047857; --p-soft:#ecfdf5; --p-soft2:#d1fae5; --on-p:#fff;
+  --s0:#ffffff; --s50:#f8fafc; --s100:#f1f5f9; --s200:#e2e8f0; --s300:#cbd5e1; --s500:#64748b; --s700:#334155; --s900:#0f172a;
+  --bg:#f1f5f9; --text:var(--s700); --title:var(--s900); --muted:var(--s500);
+  --warn-bg:#fff7ed; --warn-tx:#c2410c; --info-bg:#f0f9ff; --info-tx:#0369a1; --help-bg:#faf5ff; --help-tx:#7e22ce;
+  --panel:#1c1f22; --seg-on:#ffa62b; --seg-off:rgba(255,166,43,.11);
+  --shadow:0 1px 3px rgba(15,23,42,.08),0 1px 2px rgba(15,23,42,.04);
+  --shadow-lg:0 10px 30px -8px rgba(15,23,42,.25);
+  --r:6px; --r-lg:12px;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --p:#34d399; --p-hover:#6ee7b7; --p-text:#34d399; --p-soft:rgba(52,211,153,.12); --p-soft2:rgba(52,211,153,.2); --on-p:#022c22;
+    --s0:#18181b; --s50:#1f1f23; --s100:#27272a; --s200:#3f3f46; --s300:#52525b; --s500:#a1a1aa; --s700:#d4d4d8; --s900:#fafafa;
+    --bg:#09090b; --warn-bg:rgba(251,146,60,.12); --warn-tx:#fdba74; --info-bg:rgba(56,189,248,.12); --info-tx:#7dd3fc; --help-bg:rgba(192,132,252,.12); --help-tx:#d8b4fe;
+    --panel:#0f1113; --shadow:0 1px 2px rgba(0,0,0,.4); --shadow-lg:0 10px 30px -8px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --p:#34d399; --p-hover:#6ee7b7; --p-text:#34d399; --p-soft:rgba(52,211,153,.12); --p-soft2:rgba(52,211,153,.2); --on-p:#022c22;
+  --s0:#18181b; --s50:#1f1f23; --s100:#27272a; --s200:#3f3f46; --s300:#52525b; --s500:#a1a1aa; --s700:#d4d4d8; --s900:#fafafa;
+  --bg:#09090b; --warn-bg:rgba(251,146,60,.12); --warn-tx:#fdba74; --info-bg:rgba(56,189,248,.12); --info-tx:#7dd3fc; --help-bg:rgba(192,132,252,.12); --help-tx:#d8b4fe;
+  --panel:#0f1113; --shadow:0 1px 2px rgba(0,0,0,.4); --shadow-lg:0 10px 30px -8px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--s0)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto}
+
+/* Header / toolbar */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--s0);border-bottom:1px solid var(--s200);padding:12px 16px}
+.bar{display:flex;align-items:center;gap:12px}
+.logo{background:var(--panel);border-radius:var(--r);padding:6px 7px;line-height:0;flex:none}
+.bar h1{margin:0;font-size:19px;font-weight:800;color:var(--title);letter-spacing:-.02em;line-height:1.15}
+.bar p{margin:0;font-size:12.5px;color:var(--muted)}
+.bar .sp{flex:1}
+.ibtn{width:38px;height:38px;border-radius:50%;border:0;background:transparent;font-size:18px;display:grid;place-items:center}
+.ibtn:hover{background:var(--s100)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.selbtn{display:inline-flex;background:var(--s100);border-radius:var(--r);padding:4px;gap:2px}
+.selbtn button{border:0;background:transparent;padding:6px 12px;border-radius:5px;font-weight:600;font-size:14px;color:var(--muted)}
+.selbtn button[aria-selected="true"]{background:var(--s0);color:var(--title);box-shadow:var(--shadow)}
+.field{position:relative;flex:1;min-width:220px}
+.field span{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:15px;pointer-events:none}
+.input{width:100%;padding:9px 12px 9px 36px;border:1px solid var(--s300);border-radius:var(--r);background:var(--s0);color:var(--title);font:inherit;transition:border-color .15s,box-shadow .15s}
+.input:hover{border-color:var(--s500)}
+.input:focus{outline:0;border-color:var(--p);box-shadow:0 0 0 3px var(--p-soft2)}
+.pbtn{border:1px solid var(--p);background:var(--p);color:var(--on-p);padding:9px 14px;border-radius:var(--r);font-weight:600;font-size:14px;white-space:nowrap;transition:background .15s}
+.pbtn:hover{background:var(--p-hover);border-color:var(--p-hover)}
+.obtn{border:1px solid var(--p);background:transparent;color:var(--p-text);padding:9px 14px;border-radius:var(--r);font-weight:600;font-size:14px}
+.obtn:hover{background:var(--p-soft)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--s200);background:var(--s100);padding:5px 12px 5px 8px;border-radius:999px;font-size:13.5px;font-weight:500;white-space:nowrap;color:var(--text);transition:background .15s}
+.chip:hover{background:var(--s200)}
+.chip[aria-pressed="true"]{background:var(--p);border-color:var(--p);color:var(--on-p)}
+.chip b{font-size:16px;font-weight:400}
+
+/* Content */
+main{padding:6px 16px 48px}
+.sec{display:flex;align-items:center;gap:8px;margin:22px 2px 10px;font-size:15px;font-weight:700;color:var(--title)}
+.badge{min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--p-soft);color:var(--p-text);font-size:12px;font-weight:700;display:inline-grid;place-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.card{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:var(--s0);border:1px solid var(--s200);border-radius:var(--r-lg);padding:12px;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--p)}
+.card:hover .emo{transform:rotate(-10deg) scale(1.08)}
+.card:active{transform:scale(.985)}
+.emo{flex:none;width:48px;height:48px;border-radius:50%;background:var(--p-soft);display:grid;place-items:center;font-size:26px;transition:transform .2s}
+.ct{flex:1;min-width:0}
+.cn{display:block;font-weight:600;color:var(--title);line-height:1.3;margin-bottom:5px}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;padding:2px 7px;border-radius:var(--r);background:var(--s100);color:var(--s700);line-height:1.5}
+.tag.warn{background:var(--warn-bg);color:var(--warn-tx)}
+.tag.info{background:var(--info-bg);color:var(--info-tx)}
+.tag.help{background:var(--help-bg);color:var(--help-tx)}
+.tag.ok{background:var(--p-soft);color:var(--p-text)}
+.mini{flex:none;background:var(--panel);border-radius:var(--r);padding:5px 6px;line-height:0}
+.empty{text-align:center;padding:48px 16px;color:var(--muted)}
+.empty div{font-size:44px;margin-bottom:8px}
+
+/* Presets */
+.panel{background:var(--s0);border:1px solid var(--s200);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden}
+.prow{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--s200)}
+.prow:last-child{border-bottom:0}
+.prow .pe{font-size:22px;width:28px;text-align:center}
+.prow .pn{flex:1;font-weight:600;color:var(--title)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;align-items:start}
+.msg{border-radius:var(--r);padding:12px 14px;border:1px solid;font-size:14.5px}
+.msg.ok{background:var(--p-soft);border-color:var(--p-soft2);color:var(--p-text)}
+.msg.info{background:var(--info-bg);border-color:transparent;color:var(--info-tx)}
+.msg.warn{background:var(--warn-bg);border-color:transparent;color:var(--warn-tx)}
+.msg ul{margin:6px 0 0;padding-left:18px}
+.msg li{margin:4px 0}
+.msg strong{font-weight:700}
+
+/* Dialog */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.dlg{position:fixed;z-index:21;left:0;right:0;bottom:0;max-height:92%;overflow-y:auto;background:var(--s0);border-radius:var(--r-lg) var(--r-lg) 0 0;box-shadow:var(--shadow-lg);padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.9,.3,1.15)}
+.open .mask{opacity:1;pointer-events:auto}
+.open .dlg{transform:none}
+@media (min-width:760px){.dlg{left:50%;right:auto;bottom:auto;top:50%;width:640px;max-height:88%;border-radius:var(--r-lg);transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;transition:transform .22s,opacity .22s}.open .dlg{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}}
+@media (prefers-reduced-motion:reduce){.dlg,.mask,.card,.emo{transition:none}}
+.dh{display:flex;align-items:center;gap:12px}
+.dh .emo{width:56px;height:56px;font-size:32px}
+.dh h2{margin:0;font-size:20px;font-weight:800;color:var(--title);letter-spacing:-.01em;line-height:1.2}
+.dh .sub{font-size:13px;color:var(--muted)}
+.dh .sp{flex:1}
+.lcd{margin-top:16px;background:var(--panel);border-radius:var(--r-lg);padding:18px 16px 14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.lcd svg{filter:drop-shadow(0 0 7px rgba(255,166,43,.5))}
+.lcd .modes{display:flex;gap:4px;background:rgba(255,255,255,.06);padding:3px;border-radius:var(--r)}
+.lcd .modes button{border:0;background:transparent;color:#ffc77a;font-weight:700;font-size:12.5px;padding:5px 12px;border-radius:5px;letter-spacing:.03em}
+.lcd .modes button[aria-pressed="true"]{background:var(--seg-on);color:#1c1f22}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.stat{background:var(--s50);border:1px solid var(--s200);border-radius:var(--r);padding:8px 4px;text-align:center}
+.stat i{display:block;font-style:normal;font-size:17px}
+.stat b{display:block;font-size:15px;color:var(--title);font-weight:700;line-height:1.3}
+.stat span{font-size:11.5px;color:var(--muted)}
+.steps{list-style:none;padding:0;margin:14px 0;counter-reset:s}
+.steps li{position:relative;padding:3px 0 10px 38px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--p-soft);color:var(--p-text);font-weight:700;font-size:13px;display:grid;place-items:center}
+.timer{margin-top:6px;padding:14px;border:1px solid var(--s200);border-radius:var(--r-lg);background:var(--s50)}
+.trow{display:flex;align-items:center;gap:12px}
+.trow output{font-size:30px;font-weight:800;color:var(--title);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.trow .sp{flex:1}
+.prog{height:8px;border-radius:999px;background:var(--s200);overflow:hidden;margin-top:10px}
+.prog div{height:100%;width:0;background:var(--p);border-radius:999px;transition:width 1s linear}
+.tmsg{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* Toast + confetti */
+.toast{position:fixed;z-index:40;right:16px;top:calc(16px + env(safe-area-inset-top,0px));max-width:340px;background:var(--s0);border:1px solid var(--s200);border-left:4px solid var(--p);border-radius:var(--r);box-shadow:var(--shadow-lg);padding:12px 14px;font-weight:600;color:var(--title);transform:translateX(120%);transition:transform .3s}
+.toast.show{transform:none}
+.boom{position:fixed;top:-40px;z-index:50;font-size:28px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <div class="logo" id="logo" aria-hidden="true"></div>
+      <div><h1>Electronia Cookmaster</h1><p>Airfryer 12,6 L · 80–200 °C · espeto e cesto giratórios</p></div>
+      <div class="sp"></div>
+      <button class="ibtn" id="theme" aria-label="Mudar tema">🌓</button>
+    </div>
+    <div class="tools">
+      <div class="selbtn" role="tablist">
+        <button role="tab" id="tab-r" aria-selected="true">🍽️ Receitas</button>
+        <button role="tab" id="tab-p" aria-selected="false">🎛️ Programas</button>
+      </div>
+      <div class="field" id="sfield"><span>🔎</span><input class="input" id="q" type="search" placeholder="O que vais cozinhar hoje?" autocomplete="off"></div>
+      <button class="pbtn" id="rnd">🎲 Surpreende-me</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+
+<div id="dwrap">
+  <div class="mask" id="mask"></div>
+  <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="d-title"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// ---------- Display de 7 segmentos ----------
+const SEG={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg',P:'abefg','-':'g',' ':''};
+const SG={a:[6,0,28,6],b:[34,6,6,26],c:[34,38,6,26],d:[6,64,28,6],e:[0,38,6,26],f:[0,6,6,26],g:[6,32,28,6]};
+function lcd(str,h){
+  str=String(str).toUpperCase().padStart(3,' ').slice(-3);
+  const W=40,G=14,tot=3*W+2*G+6;
+  let s=`<svg viewBox="-3 -2 ${tot} 74" height="${h}" role="img" aria-label="${str.trim()}">`;
+  [...str].forEach((ch,i)=>{
+    const on=SEG[ch]??'';
+    s+=`<g transform="translate(${i*(W+G)+4} 0) skewX(-6)">`;
+    for(const k in SG){const[x,y,w,hh]=SG[k];s+=`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="2.5" fill="${on.includes(k)?'var(--seg-on)':'var(--seg-off)'}"/>`;}
+    s+='</g>';
+  });
+  return s+'</svg>';
+}
+document.getElementById('logo').innerHTML=lcd('P08',22);
+
+// ---------- Programas do manual ----------
+const PRESETS=[
+ ['P01','Fritar',180,15,'🍳'],['P02','Assar',200,15,'🔥'],['P03','Tostar',160,20,'🍞'],['P04','Grelhar',200,20,'♨️'],
+ ['P05','Aquecer alimentos',160,15,'🍲'],['P06','Desidratar',60,240,'🍏'],['P07','Camarão',185,10,'🦐'],['P08','Batatas fritas',200,30,'🍟'],
+ ['P09','Bolos',175,15,'🎂'],['P10','Peixe',180,15,'🐟'],['P11','Bife',200,10,'🥩'],['P12','Frango',200,35,'🍗']
+].map(([c,n,T,m,e])=>({c,n,T,m,e}));
+const P=Object.fromEntries(PRESETS.map(p=>[p.c,p]));
+
+const CATS={batatas:['Batatas','🍟'],carne:['Carne','🥩'],aves:['Aves','🍗'],peixe:['Peixe','🐟'],legumes:['Legumes','🥦'],snacks:['Snacks','🥨'],forno:['Bolos e forno','🧁'],espeto:['Espeto','🍢'],secar:['Desidratar','🍏']};
+const ACC={cesto:['Cesto giratório','🔄'],espeto:['Espeto giratório','🍢'],grelha:['Grelha / tabuleiro','🔲'],forma:['Forma no tabuleiro','🥘']};
+const OIL='Envolve em ½ colher de sopa de óleo/azeite.';
+
+// s:'m' = tabela do manual; s:'x' = receita extra
+const R=[
+ {e:'🍟',n:'Batatas fritas finas congeladas',c:'batatas',g:'300–700',t:[9,16],T:200,a:'cesto',s:'m',p:'P08'},
+ {e:'🍟',n:'Batatas fritas grossas congeladas',c:'batatas',g:'300–700',t:[11,20],T:200,a:'cesto',s:'m',p:'P08'},
+ {e:'🥔',n:'Batatas fritas caseiras (8×8 mm)',c:'batatas',g:'300–800',t:[10,16],T:200,a:'cesto',s:'m',p:'P08',prep:'Corta em palitos de 8×8 mm, passa por água, seca bem. '+OIL},
+ {e:'🥔',n:'Batatas fritas caseiras rústicas',c:'batatas',g:'300–800',t:[18,22],T:180,a:'cesto',s:'m',p:'P01',prep:'Corta em gomos com pele, seca bem. '+OIL},
+ {e:'🎲',n:'Batatas caseiras em cubos',c:'batatas',g:'300–750',t:[12,18],T:180,a:'cesto',s:'m',p:'P01',prep:'Corta em cubos, seca bem. '+OIL},
+ {e:'🎲',n:'Batatas caseiras em cubos (porção pequena)',c:'batatas',g:'250',t:[15,18],T:180,a:'cesto',s:'m',p:'P01'},
+ {e:'🧀',n:'Batatas gratinadas',c:'batatas',g:'500',t:[15,18],T:200,a:'forma',s:'m',p:'P02'},
+ {e:'🥩',n:'Bife',c:'carne',g:'100–500',t:[8,12],T:180,a:'grelha',s:'m',p:'P01',tip:'Para selar mais por fora, usa P11 (200 °C · 10 min).'},
+ {e:'🍖',n:'Costeletas',c:'carne',g:'100–500',t:[10,14],T:180,a:'grelha',s:'m',p:'P01'},
+ {e:'🍔',n:'Hambúrguer',c:'carne',g:'100–500',t:[7,14],T:180,a:'grelha',s:'m',p:'P01'},
+ {e:'🌭',n:'Enrolado de salsicha',c:'snacks',g:'100–500',t:[13,15],T:200,a:'grelha',s:'m',p:'P02'},
+ {e:'🍗',n:'Coxinhas de frango',c:'aves',g:'100–500',t:[18,22],T:180,a:'grelha',s:'m',p:'P01',fim:'Confirma que o interior chega aos 74 °C (sem rosado junto ao osso).'},
+ {e:'🐔',n:'Peito de frango',c:'aves',g:'100–500',t:[10,15],T:180,a:'grelha',s:'m',p:'P01',fim:'Confirma que o interior chega aos 74 °C.'},
+ {e:'🌯',n:'Rolinhos de vegetais',c:'snacks',g:'100–400',t:[8,10],T:200,a:'cesto',s:'m',p:'P02',prep:'Usa produto pronto a cozinhar.'},
+ {e:'🐥',n:'Nuggets de frango congelados',c:'snacks',g:'100–500',t:[6,10],T:200,a:'cesto',s:'m',p:'P02',prep:'Usa produto pronto a cozinhar.'},
+ {e:'🐠',n:'Douradinhos de peixe congelados',c:'peixe',g:'100–400',t:[6,10],T:200,a:'grelha',s:'m',p:'P02',prep:'Usa produto pronto a cozinhar.'},
+ {e:'🥨',n:'Snacks panados congelados',c:'snacks',g:'100–400',t:[8,10],T:180,a:'grelha',s:'m',p:'P01',prep:'Usa produto pronto a cozinhar.'},
+ {e:'🫑',n:'Vegetais recheados',c:'legumes',g:'100–400',t:[10,10],T:160,a:'forma',s:'m',p:'P05',tip:'O manual imprime «1-10»; o valor habitual é 10 min.'},
+ {e:'🎂',n:'Bolo',c:'forno',g:'300',t:[20,25],T:160,a:'forma',s:'m',p:'P03',tip:'Alternativa: P09 Bolos (175 °C) — reduz o tempo e vigia.',fim:'Testa com um palito: tem de sair seco.'},
+ {e:'🥧',n:'Quiche',c:'forno',g:'400',t:[20,22],T:180,a:'forma',s:'m',p:'P01'},
+ {e:'🧁',n:'Muffins',c:'forno',g:'300',t:[15,18],T:200,a:'forma',s:'m',p:'P02',fim:'Testa com um palito.'},
+ {e:'🍩',n:'Snacks doces',c:'forno',g:'400',t:[20,20],T:160,a:'forma',s:'m',p:'P03',tip:'O manual imprime «1-20»; o valor habitual é 20 min.'},
+
+ {e:'🐓',n:'Frango inteiro no espeto',c:'espeto',g:'1200–1600',t:[50,60],T:200,a:'espeto',s:'x',p:'P12',prep:'Seca bem a pele, tempera (sal, alho, colorau, azeite) e ata asas e pernas com fio de cozinha. Espeta pelo centro e prende com os garfos, bem centrado para rodar equilibrado.',fim:'Confirma 74 °C na parte mais grossa da coxa e deixa repousar 10 min antes de cortar.'},
+ {e:'🐖',n:'Lombo de porco no espeto',c:'espeto',g:'800–1200',t:[40,50],T:180,a:'espeto',s:'x',p:'P01',prep:'Tempera de véspera (alho, louro, vinho branco, colorau). Ata com fio para ficar cilíndrico e espeta pelo centro.',fim:'Interior a 63 °C; repousa 5 min antes de fatiar.'},
+ {e:'🍗',n:'Asas de frango',c:'aves',g:'400–900',t:[20,25],T:200,a:'cesto',s:'x',p:'P02',prep:'Seca bem com papel e tempera com sal, pimenta e alho em pó.',fim:'Pele estaladiça e 74 °C no interior. Molho só no fim.'},
+ {e:'🍗',n:'Coxas de frango com pele',c:'aves',g:'400–1000',t:[22,25],T:200,a:'grelha',s:'x',p:'P12',prep:'Seca a pele, tempera, pele para cima.',fim:'Confirma 74 °C junto ao osso.'},
+ {e:'🍖',n:'Entrecosto',c:'carne',g:'500–1000',t:[20,25],T:180,a:'grelha',s:'x',p:'P01',prep:'Corta em tiras de 2–3 costelas e tempera (alho, vinho, colorau).',fim:'Para caramelizar, mais 5 min a 200 °C.'},
+ {e:'🌭',n:'Alheira',c:'carne',g:'1–4 un.',t:[12,15],T:180,a:'grelha',s:'x',p:'P01',prep:'Pica a pele com um palito em 3–4 sítios.'},
+ {e:'🍣',n:'Salmão (lombos)',c:'peixe',g:'200–600',t:[10,12],T:180,a:'grelha',s:'x',p:'P10',prep:'Pele para baixo, sal, limão e um fio de azeite.',fim:'Lasca facilmente com um garfo.'},
+ {e:'🐟',n:'Sardinhas',c:'peixe',g:'300–800',t:[10,12],T:200,a:'grelha',s:'x',p:'P04',prep:'Sardinhas inteiras com sal grosso, sem sobrepor.'},
+ {e:'🦐',n:'Camarão',c:'peixe',g:'200–600',t:[8,10],T:185,a:'cesto',s:'x',p:'P07',prep:'Descasca (ou não), alho, azeite e piripiri a gosto.',fim:'Fica rosado e opaco — não deixes passar.'},
+ {e:'🍠',n:'Batata-doce frita',c:'batatas',g:'300–600',t:[15,18],T:200,a:'cesto',s:'x',p:'P08',prep:'Palitos de 1 cm, 1 c. chá de amido de milho e ½ c. sopa de azeite.'},
+ {e:'👊',n:'Batatas a murro',c:'batatas',g:'500–1000',t:[30,35],T:200,a:'grelha',s:'x',p:'P02',prep:'Batatas pequenas com pele, lavadas, com sal grosso.',fim:'Esmaga cada batata, rega com azeite e alho e mais 5 min a 200 °C.'},
+ {e:'🫑',n:'Legumes assados (curgete, pimento, cebola)',c:'legumes',g:'300–800',t:[12,15],T:200,a:'cesto',s:'x',p:'P02',prep:'Pedaços de tamanho igual. '+OIL+' Sal e ervas.'},
+ {e:'🥦',n:'Brócolos ou couve-flor',c:'legumes',g:'300–600',t:[10,12],T:180,a:'cesto',s:'x',p:'P01',prep:'Floretes secos. '+OIL},
+ {e:'🍄',n:'Cogumelos',c:'legumes',g:'200–500',t:[8,10],T:180,a:'cesto',s:'x',p:'P01',prep:'Limpa com papel (não lavar), alho e azeite.'},
+ {e:'🫘',n:'Grão-de-bico crocante',c:'snacks',g:'250–500',t:[15,20],T:200,a:'cesto',s:'x',p:'P02',prep:'Escorre e seca muito bem. Azeite, sal e colorau.',fim:'Deixa arrefecer: fica mais crocante.'},
+ {e:'🥜',n:'Frutos secos tostados',c:'snacks',g:'100–300',t:[6,8],T:160,a:'cesto',s:'x',p:'P03',fim:'Vigia nos últimos minutos — queimam depressa.'},
+ {e:'🥬',n:'Chips de couve',c:'snacks',g:'50–150',t:[8,10],T:150,a:'grelha',s:'x',prep:'Folhas sem talo, bem secas, com um pouco de azeite e sal.',fim:'Folhas leves podem voar com o ar: prende-as com outra grelha por cima.'},
+ {e:'🧆',n:'Croquetes ou rissóis congelados',c:'snacks',g:'200–500',t:[10,12],T:200,a:'grelha',s:'x',p:'P02',prep:'Pincela levemente com óleo.'},
+ {e:'🧄',n:'Pão de alho',c:'forno',g:'1 baguete',t:[5,6],T:180,a:'grelha',s:'x',p:'P01'},
+ {e:'🥪',n:'Tosta mista',c:'forno',g:'1–3 un.',t:[6,8],T:180,a:'grelha',s:'x',p:'P01',prep:'Prende o pão de cima com um palito para não levantar com o ar.'},
+ {e:'🍕',n:'Reaquecer pizza',c:'forno',g:'1–3 fatias',t:[4,6],T:160,a:'grelha',s:'x',p:'P05'},
+ {e:'🥮',n:'Pastéis de nata congelados',c:'forno',g:'2–8 un.',t:[10,12],T:200,a:'grelha',s:'x',p:'P02',fim:'Prontos com manchas escuras no recheio.'},
+ {e:'🍎',n:'Maçã assada com canela',c:'forno',g:'2–4 un.',t:[15,20],T:180,a:'forma',s:'x',p:'P01',prep:'Tira o caroço, recheia com canela, açúcar e uma noz de manteiga.'},
+ {e:'🍪',n:'Bolachas (cookies)',c:'forno',g:'6–10 un.',t:[8,10],T:160,a:'forma',s:'x',p:'P03',fim:'Saem moles; endurecem ao arrefecer.'},
+ {e:'🥚',n:'Ovos cozidos',c:'snacks',g:'1–8 un.',t:[14,16],T:130,a:'grelha',s:'x',fim:'Passa logo para água fria.'},
+ {e:'🥓',n:'Bacon',c:'carne',g:'100–300',t:[8,10],T:180,a:'grelha',s:'x',p:'P01',prep:'Tabuleiro por baixo para apanhar a gordura.'},
+ {e:'🍱',n:'Tofu crocante',c:'legumes',g:'200–400',t:[12,15],T:200,a:'cesto',s:'x',p:'P02',prep:'Prensa 15 min, cubos, 1 c. sopa de amido de milho e molho de soja.'},
+ {e:'🍏',n:'Maçã desidratada',c:'secar',g:'200–600',t:[240,240],T:60,a:'grelha',s:'x',p:'P06',prep:'Fatias de 2–3 mm, sem caroço, mergulhadas em água com limão e bem secas.',fim:'Se ainda estiver mole, repete mais 30–60 min.'},
+ {e:'🍌',n:'Banana desidratada',c:'secar',g:'200–600',t:[240,240],T:60,a:'grelha',s:'x',p:'P06',prep:'Rodelas de 3 mm com sumo de limão, sem sobrepor.',fim:'Pode precisar de repetir 1 h.'},
+ {e:'🍅',n:'Tomate cherry seco',c:'secar',g:'200–500',t:[240,240],T:60,a:'grelha',s:'x',p:'P06',prep:'Corta ao meio, corte para cima, sal e orégãos.',fim:'Normalmente precisa de repetir 1–2 h. Guarda em azeite no frigorífico.'}
+];
+R.forEach(r=>{r.set=Math.round((r.t[0]+r.t[1])/2);});
+
+// ---------- Ajudas ----------
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const tTxt=r=>r.t[0]===r.t[1]?`${r.t[0]}`:`${r.t[0]}–${r.t[1]}`;
+const gTxt=r=>r.g+(/\d$/.test(r.g)?' g':'');
+function howTo(r){
+  if(r.p){
+    const p=P[r.p],parts=[];
+    if(r.T!==p.T)parts.push(`a temperatura para <strong>${r.T} °C</strong>`);
+    if(r.set!==p.m)parts.push(`o tempo para <strong>${r.set} min</strong>`);
+    return `Escolhe <strong>${r.p}</strong> (${p.n}: ${p.T} °C, ${p.m} min)`+(parts.length?` e ajusta ${parts.join(' e ')}.`:' — já está certo, é só carregar em iniciar.');
+  }
+  return `Sem programa equivalente. Modo manual: <strong>${r.T} °C</strong> e <strong>${r.set} min</strong>.`;
+}
+function steps(r){
+  const s=[];
+  if(r.prep)s.push(r.prep);
+  if(r.p!=='P06')s.push('Pré-aquece 3 min vazia, ou soma 3 min ao tempo se começares a frio.');
+  s.push({cesto:'Coloca no cesto giratório, sem passar de ⅔ da capacidade.',espeto:'Encaixa o espeto nos suportes e põe o tabuleiro de pingos por baixo.',grelha:'Espalha numa só camada na grelha/tabuleiro, sem sobrepor.',forma:'Usa uma forma ou prato de forno pousado na grelha.'}[r.a]);
+  s.push(howTo(r).replace(/<[^>]+>/g,''));
+  s.push({cesto:'O cesto roda sozinho — não precisas de agitar. Se usares o tabuleiro, agita a meio.',espeto:'O espeto roda sozinho; a meio confirma que está equilibrado.',grelha:'Vira a meio do tempo.',forma:'Não abras a porta nos primeiros ⅔ do tempo.'}[r.a]);
+  s.push(r.fim||'Confirma a cor e a cozedura; dá mais 1–2 min se precisar.');
+  return s;
+}
+function tags(r){
+  return `<span class="tag warn">🌡️ ${r.T} °C</span><span class="tag info">⏱️ ${tTxt(r)} min</span><span class="tag">⚖️ ${gTxt(r)}</span><span class="tag help">${ACC[r.a][1]} ${ACC[r.a][0]}</span>`;
+}
+
+// ---------- Estado e desenho ----------
+let tab='r',cat='all',query='';
+const main=document.getElementById('main');
+function renderChips(){
+  const list=[['all',['Tudo','✨']],...Object.entries(CATS)];
+  document.getElementById('chips').innerHTML=list.map(([k,[v,e]])=>`<button class="chip" data-c="${k}" aria-pressed="${cat===k}"><b>${e}</b>${v}</button>`).join('');
+}
+function card(r){
+  return `<button class="card" data-i="${R.indexOf(r)}"><span class="emo">${r.e}</span>
+  <span class="ct"><span class="cn">${r.n}</span><span class="tags"><span class="tag warn">🌡️ ${r.T}°</span><span class="tag info">⏱️ ${tTxt(r)}′</span><span class="tag">⚖️ ${gTxt(r)}</span></span></span>
+  <span class="mini">${lcd(r.p||'---',18)}</span></button>`;
+}
+function renderList(){
+  const q=norm(query.trim());
+  const items=R.filter(r=>(cat==='all'||r.c===cat)&&(!q||norm(r.n+' '+CATS[r.c][0]+' '+(r.p||'')+' '+(r.p?P[r.p].n:'')).includes(q)));
+  if(!items.length){main.innerHTML=`<div class="empty"><div>🤷</div>Nada encontrado para «${query}». Tenta outra palavra ou escolhe ✨ Tudo.</div>`;return;}
+  main.innerHTML=[['m','📖 Tabela do manual'],['x','✨ Mais receitas']].map(([k,label])=>{
+    const g=items.filter(r=>r.s===k);
+    return g.length?`<h2 class="sec">${label}<span class="badge">${g.length}</span></h2><div class="grid">${g.map(card).join('')}</div>`:'';
+  }).join('');
+}
+function renderPresets(){
+  main.innerHTML=`<h2 class="sec">🎛️ Programas do aparelho<span class="badge">12</span></h2>
+  <div class="cols"><div class="panel">${PRESETS.map(p=>`<div class="prow"><span class="pe">${p.e}</span><span class="mini">${lcd(p.c,18)}</span><span class="pn">${p.n}</span><span class="tag warn">🌡️ ${p.T} °C</span><span class="tag info">⏱️ ${p.m}′</span></div>`).join('')}</div>
+  <div class="msg ok"><strong>💡 Regras do aparelho</strong><ul>
+  <li>Temperatura de 80 a 200 °C; temporizador de 1 a 60 min (o P06 Desidratar já vem com 240 min).</li>
+  <li>Se começares com a fritadeira fria, soma 3 min ao tempo.</li>
+  <li>Quantidades pequenas cozinham mais depressa; quantidades grandes pedem o tempo máximo.</li>
+  <li>Alimentos que crescem (bolos, quiche, muffins) vão sempre numa forma, sem a encher.</li>
+  <li>Com o cesto giratório não precisas de agitar; no tabuleiro, agita ou vira a meio.</li>
+  </ul></div></div>`;
+}
+function render(){
+  const isR=tab==='r';
+  ['sfield','rnd','chips'].forEach(id=>document.getElementById(id).style.display=isR?'':'none');
+  if(isR){renderChips();renderList();}else renderPresets();
+}
+
+// ---------- Diálogo ----------
+const dwrap=document.getElementById('dwrap'),dlg=document.getElementById('dlg');
+let cur=null,mode='prog',tmr=null,left=0,total=0,halfDone=false;
+const lcdValue=r=>mode==='prog'?(r.p||'---'):mode==='temp'?r.T:r.set;
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function openDlg(i){
+  cur=R[i];mode=cur.p?'prog':'temp';stopTimer();left=0;
+  const r=cur;
+  dlg.innerHTML=`<div class="dh"><span class="emo">${r.e}</span><div><h2 id="d-title">${r.n}</h2><div class="sub">${CATS[r.c][1]} ${CATS[r.c][0]} · ${r.s==='m'?'📖 tabela do manual':'✨ receita extra'}</div></div><div class="sp"></div><button class="ibtn" id="xbtn" aria-label="Fechar">✕</button></div>
+  <div class="lcd"><div id="lcdbig">${lcd(lcdValue(r),74)}</div>
+    <div class="modes"><button data-m="prog" aria-pressed="${mode==='prog'}">PROG</button><button data-m="temp" aria-pressed="${mode==='temp'}">°C</button><button data-m="time" aria-pressed="${mode==='time'}">MIN</button></div></div>
+  <div class="stats">
+    <div class="stat"><i>🎛️</i><b>${r.p||'manual'}</b><span>programa</span></div>
+    <div class="stat"><i>🌡️</i><b>${r.T} °C</b><span>temperatura</span></div>
+    <div class="stat"><i>⏱️</i><b>${tTxt(r)}′</b><span>minutos</span></div>
+    <div class="stat"><i>⚖️</i><b>${r.g}</b><span>${/\d$/.test(r.g)?'gramas':'quantidade'}</span></div>
+  </div>
+  <div class="msg ok">👉 ${howTo(r)}</div>
+  <div class="tags" style="margin-top:10px"><span class="tag help">${ACC[r.a][1]} ${ACC[r.a][0]}</span></div>
+  <ol class="steps">${steps(r).map(s=>`<li>${s}</li>`).join('')}</ol>
+  ${r.tip?`<div class="msg info" style="margin-bottom:10px">💡 ${r.tip}</div>`:''}
+  ${r.set>60&&r.p!=='P06'?'<div class="msg warn" style="margin-bottom:10px">⚠️ O temporizador só vai até 60 min: reinicia para o tempo que faltar.</div>':''}
+  <div class="timer"><div class="trow"><output id="tout">${fmt(r.set*60)}</output><div class="sp"></div><button class="obtn" id="treset">↺</button><button class="pbtn" id="tbtn">▶ Iniciar</button></div>
+  <div class="prog"><div id="tbar"></div></div><div class="tmsg" id="tmsg">Aviso a meio para virar ou espreitar 👀</div></div>`;
+  dwrap.classList.add('open');dlg.scrollTop=0;
+  document.getElementById('xbtn').focus();
+}
+function stopTimer(){clearInterval(tmr);tmr=null;}
+function resetTimer(){stopTimer();left=0;document.getElementById('tout').textContent=fmt(cur.set*60);document.getElementById('tbar').style.width='0';document.getElementById('tbtn').textContent='▶ Iniciar';document.getElementById('tmsg').textContent='Aviso a meio para virar ou espreitar 👀';}
+function toggleTimer(){
+  const b=document.getElementById('tbtn'),o=document.getElementById('tout'),bar=document.getElementById('tbar');
+  if(tmr){stopTimer();b.textContent='▶ Retomar';return;}
+  if(!left){total=left=cur.set*60;halfDone=false;}
+  b.textContent='⏸ Pausar';
+  tmr=setInterval(()=>{
+    left--;o.textContent=fmt(left);bar.style.width=`${100*(total-left)/total}%`;
+    if(!halfDone&&left<=total/2){halfDone=true;toast(cur.a==='grelha'?'🔄 Meio do tempo: vira agora!':'👀 Meio do tempo: dá uma espreitadela.');navigator.vibrate&&navigator.vibrate([200,100,200]);}
+    if(left<=0){stopTimer();left=0;b.textContent='▶ Iniciar';document.getElementById('tmsg').textContent='✅ Pronto! Confirma a cozedura.';toast(`🎉 ${cur.n} está pronto!`);party(cur.e);navigator.vibrate&&navigator.vibrate([400,150,400,150,400]);}
+  },1000);
+}
+function closeDlg(){stopTimer();left=0;dwrap.classList.remove('open');}
+let tt;
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),4000);}
+function party(e){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const set=[e,'🎉','✨',e,'⭐'];
+  for(let i=0;i<28;i++){const s=document.createElement('span');s.className='boom';s.textContent=set[i%set.length];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(1.8+Math.random()*1.6)+'s';s.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),4200);}
+}
+
+// ---------- Tema ----------
+const root=document.documentElement;
+try{const t=localStorage.getItem('cm-theme');if(t)root.dataset.theme=t;}catch(e){}
+document.getElementById('theme').onclick=()=>{
+  const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme=dark?'light':'dark';
+  try{localStorage.setItem('cm-theme',root.dataset.theme);}catch(e){}
+};
+
+// ---------- Eventos ----------
+function setTab(t){tab=t;document.getElementById('tab-r').setAttribute('aria-selected',t==='r');document.getElementById('tab-p').setAttribute('aria-selected',t==='p');render();window.scrollTo(0,0);}
+document.getElementById('tab-r').onclick=()=>setTab('r');
+document.getElementById('tab-p').onclick=()=>setTab('p');
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){cat=b.dataset.c;render();}});
+document.getElementById('q').addEventListener('input',e=>{query=e.target.value;renderList();});
+document.getElementById('rnd').onclick=()=>openDlg(Math.floor(Math.random()*R.length));
+main.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)openDlg(+b.dataset.i);});
+document.getElementById('mask').onclick=closeDlg;
+dlg.addEventListener('click',e=>{
+  if(e.target.closest('#xbtn'))return closeDlg();
+  if(e.target.closest('#tbtn'))return toggleTimer();
+  if(e.target.closest('#treset'))return resetTimer();
+  const m=e.target.closest('[data-m]');
+  if(m){mode=m.dataset.m;document.getElementById('lcdbig').innerHTML=lcd(lcdValue(cur),74);dlg.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===mode));}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dwrap.classList.contains('open'))closeDlg();});
+render();
+/*PWA-START*/
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+/*PWA-END*/
+</script>
+</body>
+</html>
