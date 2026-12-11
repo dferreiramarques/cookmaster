@@ -52,3 +52,7 @@ As receitas estão no array `R` dentro de `index.html`. Cada entrada tem:
 - `p`: programa a usar (omite para modo manual)
 
 Depois de alterar, muda `VERSION` em `sw.js` (ex.: `cookmaster-v2`) para os telemóveis receberem a versão nova.
+
+## Privacidade
+
+Nada do que crias é enviado para servidores: os dados ficam no teu browser. Política de privacidade: <https://dferreiramarques.github.io/cookmaster/privacy.html>
